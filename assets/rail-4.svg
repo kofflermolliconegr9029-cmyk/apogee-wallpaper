@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" preserveAspectRatio="none" fill="none"><defs>
+        <mask id="rail-joints" maskUnits="userSpaceOnUse" x="0" y="-20" width="800" height="1000">
+          <rect x="0" y="-20" width="800" height="1000" fill="white"/>
+          <g fill="black">
+            <rect x="549" y="40" width="34" height="8"/>
+            <rect x="594" y="92" width="34" height="9"/>
+            <rect x="639" y="162" width="34" height="9"/>
+            <rect x="684" y="211" width="34" height="9"/>
+            <rect x="729" y="145" width="34" height="9"/>
+          </g>
+        </mask>
+      </defs><path d="M281 840L644 553Q701 508 701 436V72" stroke="#C5954D" stroke-width="27" opacity="1" stroke-linecap="butt" mask="url(#rail-joints)"/></svg>

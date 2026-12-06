@@ -1,0 +1,309 @@
+{
+  "description": "APOGEE V3. Graphite and warm ceramic themes, a left icon dock, a matte globe and a local clock with weather and optional CPU/RAM. The ribbons rise around the bend at startup, then an orange tip draws a white rule and stops on the right. Light flows up one inner ribbon at half past each minute and up the orange ribbon at the start of each minute.",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.118 0.133 0.149"
+      },
+      "theme": {
+        "index": 0,
+        "order": 99,
+        "text": "主题 / Theme",
+        "type": "combo",
+        "value": "graphite",
+        "options": [
+          {
+            "label": "深石墨 / Graphite",
+            "value": "graphite"
+          },
+          {
+            "label": "暖陶瓷白 / Ceramic",
+            "value": "ceramic"
+          }
+        ]
+      },
+      "dockwidth": {
+        "index": 1,
+        "order": 100,
+        "text": "左舷停靠区宽度 (0 隐藏)",
+        "type": "slider",
+        "fraction": true,
+        "min": 0,
+        "max": 0.35,
+        "step": 0.005,
+        "precision": 3,
+        "value": 0.225
+      },
+      "railflow": {
+        "index": 2,
+        "order": 101,
+        "text": "彩带动效（上行与整分提示）",
+        "type": "bool",
+        "value": true
+      },
+      "position": {
+        "index": 3,
+        "options": [
+          {
+            "label": "右上",
+            "value": "top-right"
+          },
+          {
+            "label": "左上",
+            "value": "top-left"
+          },
+          {
+            "label": "右下",
+            "value": "bottom-right"
+          }
+        ],
+        "order": 102,
+        "text": "信息位置",
+        "type": "combo",
+        "value": "top-right"
+      },
+      "showdate": {
+        "index": 4,
+        "order": 103,
+        "text": "显示日期",
+        "type": "bool",
+        "value": true
+      },
+      "showweekday": {
+        "index": 5,
+        "order": 104,
+        "text": "显示星期",
+        "type": "bool",
+        "value": true
+      },
+      "showweather": {
+        "index": 6,
+        "order": 105,
+        "text": "显示天气",
+        "type": "bool",
+        "value": true
+      },
+      "motion": {
+        "index": 7,
+        "order": 106,
+        "text": "淡网格呼吸",
+        "type": "bool",
+        "value": false
+      },
+      "intensity": {
+        "fraction": true,
+        "index": 8,
+        "max": 1,
+        "min": 0,
+        "order": 107,
+        "precision": 2,
+        "step": 0.01,
+        "text": "动态强度",
+        "type": "slider",
+        "value": 0.18
+      },
+      "decorations": {
+        "fraction": true,
+        "index": 9,
+        "max": 1,
+        "min": 0,
+        "order": 108,
+        "precision": 2,
+        "step": 0.01,
+        "text": "背景网格浓度",
+        "type": "slider",
+        "value": 1
+      },
+      "infoscale": {
+        "fraction": true,
+        "index": 10,
+        "max": 1.5,
+        "min": 0.65,
+        "order": 109,
+        "precision": 2,
+        "step": 0.05,
+        "text": "信息大小",
+        "type": "slider",
+        "value": 1
+      },
+      "weatherlocation": {
+        "index": 11,
+        "options": [
+          {
+            "label": "北京",
+            "value": "39.9042,116.4074"
+          },
+          {
+            "label": "上海",
+            "value": "31.2304,121.4737"
+          },
+          {
+            "label": "广州",
+            "value": "23.1291,113.2644"
+          },
+          {
+            "label": "深圳",
+            "value": "22.5431,114.0579"
+          },
+          {
+            "label": "杭州",
+            "value": "30.2741,120.1551"
+          },
+          {
+            "label": "南京",
+            "value": "32.0603,118.7969"
+          },
+          {
+            "label": "成都",
+            "value": "30.5728,104.0668"
+          },
+          {
+            "label": "重庆",
+            "value": "29.5630,106.5516"
+          },
+          {
+            "label": "武汉",
+            "value": "30.5928,114.3055"
+          },
+          {
+            "label": "西安",
+            "value": "34.3416,108.9398"
+          },
+          {
+            "label": "苏州",
+            "value": "31.2989,120.5853"
+          },
+          {
+            "label": "天津",
+            "value": "39.0842,117.2009"
+          },
+          {
+            "label": "郑州",
+            "value": "34.7466,113.6254"
+          },
+          {
+            "label": "长沙",
+            "value": "28.2282,112.9388"
+          },
+          {
+            "label": "昆明",
+            "value": "24.8801,102.8329"
+          },
+          {
+            "label": "青岛",
+            "value": "36.0671,120.3826"
+          },
+          {
+            "label": "厦门",
+            "value": "24.4798,118.0894"
+          },
+          {
+            "label": "香港",
+            "value": "22.3193,114.1694"
+          },
+          {
+            "label": "台北",
+            "value": "25.0330,121.5654"
+          },
+          {
+            "label": "新加坡",
+            "value": "1.3521,103.8198"
+          },
+          {
+            "label": "自定义（使用下方城市名或经纬度）",
+            "value": "custom"
+          }
+        ],
+        "order": 110,
+        "text": "天气城市",
+        "type": "combo",
+        "value": "36.0671,120.3826"
+      },
+      "city": {
+        "index": 12,
+        "order": 111,
+        "text": "自定义城市名（留空使用经纬度）",
+        "type": "textinput",
+        "value": ""
+      },
+      "countrycode": {
+        "index": 13,
+        "order": 112,
+        "text": "自定义国家代码（可选，如 CN）",
+        "type": "textinput",
+        "value": ""
+      },
+      "latitude": {
+        "index": 14,
+        "order": 113,
+        "text": "自定义纬度",
+        "type": "textinput",
+        "value": "36.1143"
+      },
+      "longitude": {
+        "index": 15,
+        "order": 114,
+        "text": "自定义经度",
+        "type": "textinput",
+        "value": "120.3506"
+      },
+      "showsystem": {
+        "index": 16,
+        "order": 115,
+        "text": "CPU / 内存（需运行本地采集服务）",
+        "type": "bool",
+        "value": true
+      },
+      "showglobe": {
+        "index": 17,
+        "order": 116,
+        "text": "显示地球仪",
+        "type": "bool",
+        "value": true
+      },
+      "rotateglobe": {
+        "index": 18,
+        "order": 117,
+        "text": "地球缓慢自转（4 分钟一圈）",
+        "type": "bool",
+        "value": true
+      },
+      "grain": {
+        "index": 19,
+        "order": 119,
+        "text": "哑光颗粒浓度",
+        "type": "slider",
+        "fraction": true,
+        "min": 0,
+        "max": 0.05,
+        "step": 0.001,
+        "precision": 3,
+        "value": 0.014
+      },
+      "wordmarkscale": {
+        "index": 20,
+        "order": 120,
+        "text": "APOGEE 铭牌大小",
+        "type": "slider",
+        "fraction": true,
+        "min": 0.6,
+        "max": 1.6,
+        "step": 0.05,
+        "precision": 2,
+        "value": 1
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "tags": [
+    "Unspecified"
+  ],
+  "title": "APOGEE · V3",
+  "type": "web",
+  "version": 0,
+  "visibility": "private"
+}

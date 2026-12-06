@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>APOGEE · V3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <!-- theme.js runs synchronously so the first paint already uses the chosen theme. -->
+  <script src="theme.js"></script>
+  <script src="script.js" defer></script>
+  <script src="system.js" defer></script>
+  <script src="assets/earth-texture.js" defer></script>
+  <script src="earth.js" defer></script>
+  <script src="rails.js" defer></script>
+</head>
+<body data-position="top-right">
+  <!-- Left icon dock: a plain matte panel behind the desktop icon columns, closed by a 1px seam. -->
+  <div class="dock" aria-hidden="true"></div>
+  <!-- Main canvas grid (right of the dock only). -->
+  <div class="surface" aria-hidden="true"></div>
+  <div class="matte-grain" aria-hidden="true"></div>
+  <div class="globe-shadow" id="globe-shadow" aria-hidden="true"></div>
+  <div class="earth-globe" id="earth-globe" role="img" aria-label="Slowly rotating globe with Natural Earth coastlines">
+    <canvas id="earth-canvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="engineering routes" aria-hidden="true">
+    <svg class="rail-art" viewBox="0 0 800 720" preserveAspectRatio="none" fill="none" stroke-width="27" aria-hidden="true">
+      <defs>
+        <path id="ribbon-1" d="M146 780L509 493Q566 448 566 376V0"/>
+        <path id="ribbon-2" d="M191 800L554 513Q611 468 611 396V24"/>
+        <path id="ribbon-3" d="M236 820L599 533Q656 488 656 416V48"/>
+        <path id="ribbon-4" d="M281 840L644 553Q701 508 701 436V72"/>
+        <path id="ribbon-5" d="M326 860L689 573Q746 528 746 456V96"/>
+        <radialGradient id="soft-light" fill="none">
+          <stop stop-color="white" stop-opacity="1"/>
+          <stop offset=".24" stop-color="white" stop-opacity=".86"/>
+          <stop offset=".55" stop-color="white" stop-opacity=".43"/>
+          <stop offset=".82" stop-color="white" stop-opacity=".09"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="light-1" maskUnits="userSpaceOnUse" x="0" y="-16" width="800" height="752"><g class="light-position"><circle r="180" fill="url(#soft-light)"/></g></mask>
+        <mask id="light-2" maskUnits="userSpaceOnUse" x="0" y="-16" width="800" height="752"><g class="light-position"><circle r="180" fill="url(#soft-light)"/></g></mask>
+        <mask id="light-3" maskUnits="userSpaceOnUse" x="0" y="-16" width="800" height="752"><g class="light-position"><circle r="180" fill="url(#soft-light)"/></g></mask>
+        <mask id="light-4" maskUnits="userSpaceOnUse" x="0" y="-16" width="800" height="752"><g class="light-position"><circle r="180" fill="url(#soft-light)"/></g></mask>
+        <mask id="light-5" maskUnits="userSpaceOnUse" x="0" y="-16" width="800" height="752"><g class="light-position"><circle r="180" fill="url(#soft-light)"/></g></mask>
+        <mask id="rail-joints" maskUnits="userSpaceOnUse" x="0" y="-40" width="800" height="1000">
+          <rect x="0" y="-40" width="800" height="1000" fill="white"/>
+          <g fill="black">
+            <rect x="549" y="40" width="34" height="8"/><rect x="594" y="92" width="34" height="9"/>
+            <rect x="639" y="162" width="34" height="9"/><rect x="684" y="211" width="34" height="9"/>
+            <rect x="729" y="264" width="34" height="9"/>
+          </g>
+        </mask>
+      </defs>
+      <g mask="url(#rail-joints)">
+        <g class="rail-base">
+          <use href="#ribbon-1" stroke="var(--rail1)"/><use href="#ribbon-2" stroke="var(--rail2)"/>
+          <use href="#ribbon-3" stroke="var(--rail3)"/><use href="#ribbon-4" stroke="var(--rail4)"/>
+          <use href="#ribbon-5" stroke="var(--rail5)"/>
+        </g>
+        <g id="rail-flow">
+          <g mask="url(#light-1)"><use href="#ribbon-1"/></g>
+          <g mask="url(#light-2)"><use href="#ribbon-2"/></g>
+          <g mask="url(#light-3)"><use href="#ribbon-3"/></g>
+          <g mask="url(#light-4)"><use href="#ribbon-4"/></g>
+          <g mask="url(#light-5)"><use href="#ribbon-5"/></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <main class="readout" aria-label="Local time, weather and system usage">
+    <svg class="project-mark" viewBox="0 0 510 80" role="img" aria-label="APOGEE">
+      <defs>
+        <path id="mark-a" fill-rule="evenodd" d="M2 76 32 4H47L77 76H63L56 59H23L16 76ZM28 47H51L39.5 18Z"/>
+        <path id="mark-p" fill-rule="evenodd" d="M100 76V4H132C151 4 162 13 162 28S151 52 132 52H113V76ZM113 16V40H132C143 40 149 36 149 28S143 16 132 16Z"/>
+        <path id="mark-o" d="M220.5 3.03A37 37 0 1 1 217.5 3.03L217.5 16.047A24 24 0 1 0 220.5 16.047Z" transform="rotate(42 219 40)"/>
+        <path id="mark-g" d="M351 17 342 26C337 19 331 16 321 16C307 16 297 26 297 40S307 64 322 64C329 64 336 62 341 58V46H321V35H354V64C345 73 334 77 321 77C299 77 283 62 283 40S299 3 321 3C333 3 344 8 351 17Z"/>
+        <path id="mark-e" d="M380 4H434V16H393V33H428V45H393V64H434V76H380Z"/>
+        <clipPath id="mark-letters">
+          <use href="#mark-a" x="3" clip-rule="evenodd"/><use href="#mark-p" x="3" clip-rule="evenodd"/><use href="#mark-o" clip-rule="evenodd"/>
+          <use href="#mark-g" x="-5"/><use href="#mark-e" x="-5"/><use href="#mark-e" x="73"/>
+        </clipPath>
+        <linearGradient id="mark-reflection" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="0">
+          <stop class="mark-sheen" stop-opacity="0"/>
+          <stop class="mark-sheen" offset=".51" stop-opacity=".7"/>
+          <stop class="mark-sheen" offset="1" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="currentColor">
+        <use class="mark-letter" href="#mark-a" x="3"/><use class="mark-letter" href="#mark-p" x="3"/>
+        <g class="mark-letter mark-orbit"><use id="mark-rotor" href="#mark-o"/></g><use class="mark-letter" href="#mark-g" x="-5"/>
+        <use class="mark-letter" href="#mark-e" x="-5"/><use class="mark-letter" href="#mark-e" x="73"/>
+      </g>
+      <g class="mark-shimmer" clip-path="url(#mark-letters)">
+        <rect class="mark-sweep" x="0" y="0" width="170" height="80" fill="url(#mark-reflection)"/>
+      </g>
+    </svg>
+    <div class="readout-rule" aria-hidden="true"><span class="rule-shuttle"></span></div>
+    <time id="clock" class="clock" aria-label="Local time"><span id="hours">--</span><span class="colon">:</span><span id="minutes">--</span><span class="seconds-block"><span class="seconds-colon">:</span><span id="seconds">--</span></span></time>
+    <div class="calendar">
+      <time id="date">---- / -- / --</time>
+      <span id="weekday">--------</span>
+    </div>
+    <div id="weather" class="weather" aria-label="Weather unavailable">
+      <svg id="weather-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"></svg>
+      <span id="temperature">--°C</span><span class="weather-separator" aria-hidden="true">·</span><span id="condition">--</span>
+    </div>
+    <aside class="system-readout" id="system-readout" aria-label="System usage" hidden>
+      <div class="system-item"><span class="system-label">CPU</span><span class="system-value" id="cpu-usage">--<small>%</small></span><span class="system-meter" aria-hidden="true"><i id="cpu-meter"></i></span></div>
+      <span class="system-divider" aria-hidden="true"></span>
+      <div class="system-item"><span class="system-label">RAM</span><span class="system-value" id="ram-usage">--<small>%</small></span><span class="system-detail" id="ram-detail">-- / -- GiB</span><span class="system-meter" aria-hidden="true"><i id="ram-meter"></i></span></div>
+    </aside>
+  </main>
+</body>
+</html>
