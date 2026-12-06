@@ -8,7 +8,7 @@
 1. 把整个 `APOGEE-V3` 文件夹复制到
    `E:\SteamLibrary\steamapps\common\wallpaper_engine\projects\myprojects\APOGEE-V3`。
 2. 重启 Wallpaper Engine 或刷新「已安装」，选中 **APOGEE · V3**。
-3. 天气仍沿用青岛经纬度；CPU/RAM 继续读本机 `127.0.0.1:8771`（`start-monitor.cmd`）。
+3. CPU/RAM 继续读本机 `127.0.0.1:8771`（`start-monitor.cmd`）。
 
 ## 切换主题
 - **Wallpaper Engine**：属性面板第一项「主题 / Theme」：`深石墨 / Graphite`（默认）或 `暖陶瓷白 / Ceramic`，即时生效、无需刷新。
